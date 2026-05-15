@@ -8,11 +8,16 @@
 int main() {
     #pragma omp parallel
     {
-        int thread_count = omp_get_num_threads();
-    int theread_id = omp_get_thread_num();
+        #pragma omp master
+        {
 
-    fmt::println("Goodbye serial world, hello OpenMP !");
-    fmt::println("I have {} threads(s) and my thread_id is {}", thread_count, theread_id);
+            int thread_count = omp_get_num_threads();
+            fmt::println("Goodbye serial world, hello OpenMP !");
+            fmt::println("I have {} threads(s)", thread_count);
+        }
+        int theread_id = omp_get_thread_num();
+
+        fmt::println("My thread_id is {}", theread_id);
 
     }
     
