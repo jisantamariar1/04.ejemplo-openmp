@@ -78,6 +78,19 @@ int main() {
             }
         
     }
+
+//pone a funcionatr un bucle infinito en paralelo, cuidado con esto
+//control +c para salir del programa
+//admin tareas windos ver grafico procesadores logicos
+
+    #pragma omp parallel
+    {
+        while (false) //true
+        {
+            /* code */
+        }
+        
+    }
     
     
    
